@@ -118,7 +118,7 @@ The following intentionally live elsewhere:
 - **Tensor / NN math** — brotensor (unified Tensor type; CPU, CUDA, Metal and Vulkan ops)
 - **DSP** (biquad, FFT, polyBLEP, resampler) — broaudio
 - **Mesh operations** (CSG, remesh, simplify, raycast acceleration) — bromesh
-- **Procedural noise** (Simplex, FBm) — FastNoise2, built by brokit and bro
+- **Procedural noise** (Simplex, FBm) — brokernel's `std::noise`
 - **Steering / AI** (seek/arrive/flee/pursue, intercept solver) — brogameagent
 - **Spatial accel structures** (BVH) — bromesh
 
