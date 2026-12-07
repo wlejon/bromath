@@ -37,7 +37,7 @@ All headers include only the C++ standard library (plus platform SIMD intrinsics
 
 | Header | Contents |
 |---|---|
-| `color.h` | `Color` (linear RGBA float), `Color8` (sRGB byte), `cfromHSV`, `cfromHex`, `cfromColor8`, `ctoColor8`, `clerp`, `csrgbToLinear`, `clinearToSrgb` |
+| `color.h` | `Color` (linear RGBA float), `Color8` (sRGB byte), `cfromHSV`, `cfromHex`, `cfromColor8`, `ctoColor8`, `clerp`, `csrgbToLinear`, `clinearToSrgb`, `parseCSSColor` |
 | `curves.h` | `ccubicEase` (CSS-style), `cbezier`, `cbezierTangent`, `chermite`, `ccatmullRom` (centripetal) |
 | `easing.h` | Penner easing set: `easeLinear` and the `In`/`Out`/`InOut` variants of `Quad`, `Cubic`, `Quart`, `Quint`, `Sine`, `Expo`, `Circ`, `Back`, `Elastic`, `Bounce` |
 
@@ -81,5 +81,5 @@ Geometric, scalar, and small-data math shared across multiple sibling libraries 
 
 `bromath` depends on nothing. These repos build against it directly: `bro`, `broaudio`, `bromesh`, `broflora`, `brogameagent`, `broimage`, `brolm`, `brodiffusion`, `brosoundml`, `brovisionml`, `bromux`, and `brothumb`. Others (`brokit`, through `broimage`) receive it transitively.
 
-- **Versioning**: Pre-1.0. Siblings consume this repo via `add_subdirectory` and compile the headers themselves, so a tag is a pin point for `FetchContent GIT_TAG` rather than a compatibility promise.
+- **Dependency resolution & versioning**: Pre-1.0. Consumers declare `bromath` through `cmake/bro_deps.cmake` (`bro_dependency(bromath)`), which uses an existing target or sibling `../bromath` checkout when present and otherwise tracks `main`. Release tags carry a generated `cmake/bro_lock.cmake` to pin exact commits.
 - **CI & coverage**: GitHub Actions builds and runs tests on Linux (GCC + Clang), Windows (MSVC), and macOS/arm64 so toolchain-specific issues are caught before hitting consumers. Coverage of `include/bromath/` is reported per run (`-DBROMATH_COVERAGE=ON` locally; GCC/Clang only), and [CodeQL](../.github/workflows/codeql.yml) analyzes the headers on every push and weekly.

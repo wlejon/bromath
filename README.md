@@ -45,18 +45,11 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-`bromath` exports the header-only target `bromath::bromath` (alias of `bromath`). Tests build only when top-level (`BROMATH_TESTS` defaults to `PROJECT_IS_TOP_LEVEL`):
+`bromath` exports the header-only target `bromath::bromath` (alias of `bromath`). Tests build only when top-level (`BROMATH_TESTS` defaults to `PROJECT_IS_TOP_LEVEL`). Ecosystem consumers resolve it via `cmake/bro_deps.cmake` (using a sibling `../bromath` checkout when present, otherwise fetching `main` at configure):
 
 ```cmake
-set(BROMATH_DIR "${CMAKE_SOURCE_DIR}/../bromath" CACHE PATH "Standalone bromath checkout")
-if(NOT TARGET bromath)
-    if(EXISTS "${BROMATH_DIR}/CMakeLists.txt")
-        add_subdirectory("${BROMATH_DIR}" "${CMAKE_BINARY_DIR}/bromath" EXCLUDE_FROM_ALL)
-    else()
-        add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/bromath"
-                         "${CMAKE_BINARY_DIR}/bromath" EXCLUDE_FROM_ALL)
-    endif()
-endif()
+include(cmake/bro_deps.cmake)
+bro_dependency(bromath GITHUB wlejon/bromath TARGET bromath::bromath)
 
 target_link_libraries(your_target PUBLIC bromath::bromath)
 ```
